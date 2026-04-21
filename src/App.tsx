@@ -14,7 +14,6 @@ import DashboardLayout from "./components/dashboard/DashboardLayout.tsx";
 import Overview from "./pages/dashboard/Overview.tsx";
 import Patients from "./pages/dashboard/Patients.tsx";
 import AddPatient from "./pages/dashboard/AddPatient.tsx";
-import PatientDetail from "./pages/dashboard/PatientDetail.tsx";
 import Agents from "./pages/dashboard/Agents.tsx";
 import CreateAgent from "./pages/dashboard/CreateAgent.tsx";
 import Alerts from "./pages/dashboard/Alerts.tsx";
@@ -66,7 +65,6 @@ const App = () => (
               <Route index element={<Overview />} />
               <Route path="patients" element={<Patients />} />
               <Route path="patients/add" element={<AddPatient />} />
-              <Route path="patients/:id" element={<PatientDetail />} />
               <Route path="agents" element={<Agents />} />
               <Route path="agents/create" element={<CreateAgent />} />
               <Route path="alerts" element={<Alerts />} />

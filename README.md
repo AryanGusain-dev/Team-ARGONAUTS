@@ -64,6 +64,7 @@ Current healthcare is reactive and manual, leading to three primary systemic fai
 | **Supabase** | PostgreSQL database + Auth + Storage |
 | **Vapi AI** | Voice call automation & webhooks |
 | **Google Gemini API** | AI reasoning & clinical report generation |
+| **Groq SDK** | Fast AI inference for additional AI capabilities |
 | **whatsapp-web.js** | WhatsApp messaging integration |
 
 ### RAG System (Python)
@@ -72,6 +73,7 @@ Current healthcare is reactive and manual, leading to three primary systemic fai
 | **LangChain** | LLM orchestration |
 | **ChromaDB** | Vector database for medical knowledge |
 | **Sentence Transformers** | Text embeddings |
+| **Rank BM25** | Hybrid search with keyword retrieval |
 | **Pandas** | Data processing |
 | [**MedQuAD Dataset**](https://www.kaggle.com/datasets/rudrik01/medquad) | 16,000+ medical Q&A pairs |
 
@@ -84,31 +86,61 @@ Current healthcare is reactive and manual, leading to three primary systemic fai
 
 ---
 
-## � Project Structure
+## 📂 Project Structure
 
 ```
 vitals-heatlhcare/
 ├── src/                          # React frontend
 │   ├── components/               # UI components (shadcn/ui + custom)
-│   │   └── ui/                   # Base shadcn components
+│   │   ├── ui/                   # Base shadcn components (49 components)
+│   │   ├── dashboard/            # Dashboard layout components
+│   │   │   └── DashboardLayout.tsx
+│   │   ├── DecorativeShapes.tsx  # Background decorative elements
+│   │   ├── FeaturesSection.tsx   # Landing page features
+│   │   ├── Footer.tsx            # Landing page footer
+│   │   ├── HeroSection.tsx       # Landing page hero
+│   │   ├── ImpactSection.tsx     # Landing page impact stats
+│   │   ├── NavLink.tsx           # Navigation link component
+│   │   ├── TeamSection.tsx       # Landing page team info
+│   │   ├── TechStackMarquee.tsx  # Tech stack scrolling display
+│   │   ├── VoiceAssistant.tsx    # Voice assistant demo component
+│   │   └── WorkflowSection.tsx   # Landing page workflow diagram
 │   ├── pages/                    # Route pages
-│   │   ├── Login.tsx
-│   │   ├── Signup.tsx
+│   │   ├── Index.tsx             # Landing page
+│   │   ├── Login.tsx             # Authentication
+│   │   ├── Signup.tsx            # Registration
+│   │   ├── NotFound.tsx          # 404 page
 │   │   └── dashboard/            # Dashboard views
-│   │       ├── Overview.tsx
-│   │       ├── Patients.tsx
-│   │       ├── Calls.tsx
-│   │       ├── Alerts.tsx
-│   │       ├── Agents.tsx
-│   │       ├── CreateAgent.tsx
-│   │       ├── SimulateCall.tsx
-│   │       ├── CallDetail.tsx
-│   │       ├── PatientDetail.tsx
-│   │       └── MisdiagnosisSolution.tsx
+│   │       ├── Overview.tsx      # Dashboard overview
+│   │       ├── Patients.tsx      # Patient management
+│   │       ├── AddPatient.tsx    # Add new patient
+│   │       ├── Calls.tsx         # Call history
+│   │       ├── CallDetail.tsx    # Individual call details
+│   │       ├── SimulateCall.tsx  # Call simulation
+│   │       ├── Alerts.tsx         # Alert management
+│   │       ├── Agents.tsx         # AI agent management
+│   │       ├── CreateAgent.tsx   # Create new agent
+│   │       └── MisdiagnosisSolution.tsx  # Misdiagnosis analysis
 │   ├── hooks/                    # Custom React hooks
-│   └── lib/                      # Utilities & helpers
+│   │   ├── use-mobile.tsx        # Mobile detection hook
+│   │   └── use-toast.ts          # Toast notification hook
+│   ├── lib/                      # Utilities & helpers
+│   │   ├── AuthContext.tsx       # Authentication context
+│   │   ├── api.ts                # API client
+│   │   ├── gemini.ts             # Gemini AI integration
+│   │   ├── renderUtils.ts        # Rendering utilities
+│   │   ├── supabase.ts           # Supabase client
+│   │   ├── useSpeech.ts          # Speech recognition hook
+│   │   └── utils.ts              # General utilities
+│   ├── assets/                   # Static assets
+│   ├── App.css                   # Global styles
+│   ├── App.tsx                   # Main app component with routing
+│   ├── index.css                 # Tailwind CSS imports
+│   └── main.tsx                  # Application entry point
 ├── server/                       # Express.js API
-│   └── index.ts                  # Main server (1,600+ lines)
+│   ├── index.ts                  # Main server (78KB, 2,400+ lines)
+│   └── migrations/               # Database migrations
+│       └── add_phone_number.sql
 ├── RAG_vitals/                   # Python RAG system
 │   ├── rag_pipeline.py           # Main orchestrator
 │   ├── cli.py                    # Interactive CLI
@@ -119,8 +151,25 @@ vitals-heatlhcare/
 │   ├── retriever.py              # Similarity search
 │   ├── augmenter.py              # Context formatting
 │   ├── llm.py                    # Gemini integration
-│   └── medquad.csv               # Medical dataset
-├── Assets/                       # Screenshots & reports
+│   ├── medquad.csv               # Medical dataset (22MB)
+│   └── requirements.txt          # Python dependencies
+├── scripts/                      # Utility scripts
+│   ├── backfill-fake-calls.ts    # Seed fake call data
+│   ├── test-ws.js                # WebSocket testing
+│   └── wait-api.mjs              # API startup wait script
+├── public/                       # Public static files
+├── Assets/                       # Screenshots, logos & reports
+├── Supabase Schema/              # Database schema
+│   └── schema.sql                # SQL schema definition
+├── Whatsapp moderator/           # WhatsApp integration files
+├── .wwebjs_auth/                 # WhatsApp authentication cache
+├── .wwebjs_cache/                # WhatsApp session cache
+├── components.json               # shadcn/ui configuration
+├── tailwind.config.ts            # Tailwind CSS configuration
+├── vite.config.ts                # Vite build configuration
+├── tsconfig.json                 # TypeScript configuration
+├── package.json                  # Node.js dependencies
+└── design.md                     # Design system documentation
 ```
 
 ---
